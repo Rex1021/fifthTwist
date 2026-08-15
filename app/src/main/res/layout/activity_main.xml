@@ -38,8 +38,8 @@
             android:layout_marginTop="4dp"
             android:fontFamily="sans-serif-light"
             android:letterSpacing="0.28"
-            android:text="CIRCLE OF FIFTHS FUN"
-            android:textAllCaps="true"
+            android:text="Circle of Fifths Twist"
+            android:textAllCaps="false"
             android:textColor="@color/text_secondary"
             android:textSize="11sp" />
     </LinearLayout>

@@ -35,7 +35,7 @@
 
 ## UI 结构
 
-- 浅色明亮风（暖米白径向渐变）；顶部标题「五度圈转转乐 / CIRCLE OF FIFTHS FUN」；底部两行级数图例 + 三个音色按钮（钢琴/木吉他/电吉他，`setTimbre` 接线在 MainActivity）+「拖动旋转 · 松手吸附」提示
+- 浅色明亮风（暖米白径向渐变）；顶部标题「五度圈转转乐 / Circle of Fifths Twist」；底部两行级数图例 + 三个音色按钮（钢琴/木吉他/电吉他，`setTimbre` 接线在 MainActivity）+「拖动旋转 · 松手吸附」提示
 - 音色按钮 selector 在 `drawable/btn_timbre_*.xml`（selected/pressed/normal 三态）
 
 ## 部署到手机（无线调试为主，usbipd 为备）
