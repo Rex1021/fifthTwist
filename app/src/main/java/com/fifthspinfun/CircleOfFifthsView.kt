@@ -57,6 +57,15 @@ class CircleOfFifthsView @JvmOverloads constructor(
     /** 按目标直径预缩放后的框架位图 */
     private var scaledFrame: Bitmap? = null
 
+    /** 中央 logo 原始位图（固定正立，不随圆盘旋转） */
+    private var sourceLogo: Bitmap? = null
+
+    /** 按 logo 目标边长预缩放后的 logo 位图 */
+    private var scaledLogo: Bitmap? = null
+
+    /** logo 目标矩形（居中于圆心，onSizeChanged 中计算） */
+    private val logoRect = RectF()
+
     /** 圆盘底部柔和投影画笔（在 onSizeChanged 中创建，避免 onDraw 分配对象） */
     private var shadowPaint: Paint? = null
 
@@ -258,6 +267,8 @@ class CircleOfFifthsView @JvmOverloads constructor(
         // 解码两张位图；失败时静默降级（保持 null，仅绘制不出的内容，不崩溃）
         sourceCircle = decodeBitmapSafe(R.drawable.circle_of_fifths)
         sourceFrame = decodeBitmapSafe(R.drawable.frame)
+        // 中央 logo：固定正立显示在中心空心圈内
+        sourceLogo = decodeBitmapSafe(R.drawable.logo)
         // 初始化和弦播放器（SoundPool + 加载 24 个和弦资源）
         initChordPlayer()
         // 无背景色即可，背景由布局/主题提供
@@ -391,6 +402,20 @@ class CircleOfFifthsView @JvmOverloads constructor(
         scaledCircle = scaleBitmapToDiameter(sourceCircle)
         scaledFrame = scaleBitmapToDiameter(sourceFrame)
 
+        // 中央 logo：缩放到直径 0.27 倍并居中（半径 0.135d，
+        // 小于 frame 中心镂空窗 0.1836d 与 circle 色块内缘约 0.175d，
+        // 与中央空心圈内半径 0.155d 起的组2级数标记轻微擦边，
+        // 标记文字绘制在 logo 之上仍保持可读）
+        val logoSize = (diameter * LOGO_DIAMETER_RATIO).toInt()
+        scaledLogo = scaleBitmapToSize(sourceLogo, logoSize)
+        val logoHalf = diameter * LOGO_DIAMETER_RATIO / 2f
+        logoRect.set(
+            centerX - logoHalf,
+            centerY - logoHalf,
+            centerX + logoHalf,
+            centerY + logoHalf
+        )
+
         // 两圈调名文字字号随直径缩放，并据此计算各自垂直居中所需的 baseline 偏移
         val outerTextSize = diameter * KEY_OUTER_TEXT_RATIO
         outerTextPaint.textSize = outerTextSize
@@ -429,6 +454,15 @@ class CircleOfFifthsView @JvmOverloads constructor(
         val scale = diameter / source.width
         val targetHeight = (source.height * scale).toInt()
         return Bitmap.createScaledBitmap(source, targetSize, targetHeight, true)
+    }
+
+    /**
+     * 将正方形位图等比例缩放到指定边长（logo 用）。
+     * 源位图缺失或边长无效时返回 null。
+     */
+    private fun scaleBitmapToSize(source: Bitmap?, targetSize: Int): Bitmap? {
+        if (source == null || targetSize <= 0) return null
+        return Bitmap.createScaledBitmap(source, targetSize, targetSize, true)
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -473,6 +507,11 @@ class CircleOfFifthsView @JvmOverloads constructor(
         // 绘制在 frame 之前：frame 的实心部分会自然遮挡窗口外的文字，
         // 透明窗口则露出窗口内（当前应显示的调位）文字
         drawKeyLabels(canvas)
+
+        // ---- 中央 logo：固定正立，绘制在 frame 之下 ----
+        // frame 中央镂空窗（半径约 0.1836d）完全露出 logo，
+        // logo 不随圆盘旋转，始终保持品牌标识朝向
+        scaledLogo?.let { canvas.drawBitmap(it, null, logoRect, null) }
 
         // ---- 顶层框架：始终静止，不旋转 ----
         if (frame != null) {
@@ -1304,6 +1343,11 @@ class CircleOfFifthsView @JvmOverloads constructor(
 
         /** 外圈大调色块实际外边界半径比（素材原图约 735/1471 ≈ 0.50d，略内缩） */
         private const val VISUAL_MAJOR_OUTER_RATIO = 0.493f
+
+        /** 中央 logo 边长与圆盘直径的比值：半径 0.135d 小于 frame 镂空窗
+         *  (0.1836d) 与 circle 色块内缘（约 0.175d），与中央空心圈内的组2级数标记
+         *  （半径 0.155~0.17d）仅轻微擦边，深色标记绘制在 logo 上层仍清晰可读 */
+        private const val LOGO_DIAMETER_RATIO = 0.27f
 
         /**
          * 12 个外圈大调名，按时钟方向顺时针排列（k=0 为 12 点方向的 C 大调）。
