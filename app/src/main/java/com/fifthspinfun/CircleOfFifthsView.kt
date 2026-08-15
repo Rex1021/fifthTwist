@@ -402,17 +402,18 @@ class CircleOfFifthsView @JvmOverloads constructor(
         scaledCircle = scaleBitmapToDiameter(sourceCircle)
         scaledFrame = scaleBitmapToDiameter(sourceFrame)
 
-        // 中央 logo：缩放到直径 0.27 倍并居中（半径 0.135d，
-        // 小于 frame 中心镂空窗 0.1836d 与 circle 色块内缘约 0.175d，
+        // 中央 logo：缩放到直径 0.27 倍，整体左移 0.008d（logo 构图重心偏右，左移使视觉居中）
+        // （半径 0.135d，小于 frame 中心镂空窗 0.1836d 与 circle 色块内缘约 0.175d，
         // 与中央空心圈内半径 0.155d 起的组2级数标记轻微擦边，
         // 标记文字绘制在 logo 之上仍保持可读）
         val logoSize = (diameter * LOGO_DIAMETER_RATIO).toInt()
         scaledLogo = scaleBitmapToSize(sourceLogo, logoSize)
         val logoHalf = diameter * LOGO_DIAMETER_RATIO / 2f
+        val logoOffsetX = diameter * LOGO_OFFSET_X_RATIO
         logoRect.set(
-            centerX - logoHalf,
+            centerX - logoHalf - logoOffsetX,
             centerY - logoHalf,
-            centerX + logoHalf,
+            centerX + logoHalf - logoOffsetX,
             centerY + logoHalf
         )
 
@@ -1348,6 +1349,10 @@ class CircleOfFifthsView @JvmOverloads constructor(
          *  (0.1836d) 与 circle 色块内缘（约 0.175d），与中央空心圈内的组2级数标记
          *  （半径 0.155~0.17d）仅轻微擦边，深色标记绘制在 logo 上层仍清晰可读 */
         private const val LOGO_DIAMETER_RATIO = 0.27f
+
+        /** 中央 logo 相对圆心的水平左移量与直径的比值（logo 构图重心偏右，左移使视觉居中；
+         *  左移后 logo 内容左缘 197+23.5≈220px（素材坐标）仍小于色块内缘 257px） */
+        private const val LOGO_OFFSET_X_RATIO = 0.016f
 
         /**
          * 12 个外圈大调名，按时钟方向顺时针排列（k=0 为 12 点方向的 C 大调）。
