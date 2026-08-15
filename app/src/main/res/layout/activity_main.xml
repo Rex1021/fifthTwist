@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主布局：浅色径向渐变背景 + 居中五度圈 + 顶部标题/底部提示 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <!-- 自定义五度圈控件，占满父容器并居中；
+         需设置 id，View 的状态保存（onSaveInstanceState）才会在配置变更时生效 -->
+    <com.fifthspinfun.CircleOfFifthsView
+        android:id="@+id/circle_of_fifths_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- 顶部标题区：中文主标题 + 英文小字副标题，字距拉开，保持克制 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginTop="68dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="五度圈转转乐"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif-light"
+            android:letterSpacing="0.28"
+            android:text="CIRCLE OF FIFTHS FUN"
+            android:textAllCaps="true"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 底部图例 + 提示区：图例在上、提示在下，整体下沉 56dp -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="56dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- 级数图例：两行居中，略小于提示字号，保持信息层级 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:letterSpacing="0.04"
+            android:lineSpacingExtra="5dp"
+            android:text="I 主和弦 · IV 下属和弦 · V 属和弦\nii 上主和弦 · iii 中音和弦 · vi 下中音和弦 · vii 导和弦"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+
+        <!-- 音色切换按钮组：钢琴 / 木吉他 / 电吉他 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_piano"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/btn_timbre_selector"
+                android:fontFamily="sans-serif-medium"
+                android:minWidth="76dp"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@null"
+                android:text="钢琴"
+                android:textAllCaps="false"
+                android:textColor="@drawable/btn_timbre_text_selector"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btn_acoustic"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_timbre_selector"
+                android:fontFamily="sans-serif-medium"
+                android:minWidth="76dp"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@null"
+                android:text="木吉他"
+                android:textAllCaps="false"
+                android:textColor="@drawable/btn_timbre_text_selector"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btn_electric"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_timbre_selector"
+                android:fontFamily="sans-serif-medium"
+                android:minWidth="76dp"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@null"
+                android:text="电吉他"
+                android:textAllCaps="false"
+                android:textColor="@drawable/btn_timbre_text_selector"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 底部低调提示：说明交互方式 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="sans-serif-light"
+            android:letterSpacing="0.10"
+            android:text="拖动旋转 · 松手吸附"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,18 @@
+# 构建产物
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# 机器本地文件
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# 其他
+captures/
+.externalNativeBuild/
+.cxx/

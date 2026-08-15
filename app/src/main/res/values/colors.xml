@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用配色：浅色明亮风，米白/浅灰基调 -->
+<resources>
+    <!-- 背景径向渐变：中心暖米白、边缘浅暖灰，让白色 frame 有层次地浮出 -->
+    <color name="bg_center">#FFF5F2EB</color>
+    <color name="bg_edge">#FFE6DFD3</color>
+
+    <!-- 文字层次：深炭黑主标题、中灰副标题、浅灰提示 -->
+    <color name="text_primary">#FF2C2C2C</color>
+    <color name="text_secondary">#FF6E6E6E</color>
+    <color name="text_muted">#FF949494</color>
+
+    <!-- 圆盘投影：极淡的黑色，模拟柔和浮起阴影 -->
+    <color name="disc_shadow">#18000000</color>
+</resources>

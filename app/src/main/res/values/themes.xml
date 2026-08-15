@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用主题：原生 Material NoActionBar，浅色明亮协调 -->
+<resources>
+    <style name="Theme.FifthSpin" parent="android:Theme.Material.NoActionBar">
+        <!-- 窗口背景与根布局背景一致，避免启动/切换时闪烁 -->
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <!-- 状态栏与导航栏使用边缘浅暖灰，与径向渐变外圈统一 -->
+        <item name="android:statusBarColor">@color/bg_edge</item>
+        <item name="android:navigationBarColor">@color/bg_edge</item>
+        <!-- 状态栏图标深色，保证浅色背景上的可读性 -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

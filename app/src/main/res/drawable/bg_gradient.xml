@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 窗口/根布局背景：浅色径向渐变，清爽明亮，突出五度圈色块 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:centerX="50%"
+        android:centerY="45%"
+        android:gradientRadius="85%p"
+        android:startColor="@color/bg_center"
+        android:endColor="@color/bg_edge" />
+</shape>
