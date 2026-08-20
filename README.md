@@ -54,7 +54,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ```
 app/src/main/
-├── java/com/fifthspinfun/
+├── java/com/fifthtwist/
 │   ├── CircleOfFifthsView.kt    # 核心视图：旋转/吸附/手势/绘制/按下反馈
 │   └── MainActivity.kt          # 音色按钮接线、声音播放
 ├── res/

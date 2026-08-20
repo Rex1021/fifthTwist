@@ -1,4 +1,4 @@
-package com.fifthspinfun
+package com.fifthtwist
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter

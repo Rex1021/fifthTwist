@@ -7,7 +7,7 @@
 
     <!-- 自定义五度圈控件，占满父容器并居中；
          需设置 id，View 的状态保存（onSaveInstanceState）才会在配置变更时生效 -->
-    <com.fifthspinfun.CircleOfFifthsView
+    <com.fifthtwist.CircleOfFifthsView
         android:id="@+id/circle_of_fifths_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

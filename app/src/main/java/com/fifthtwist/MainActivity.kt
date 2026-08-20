@@ -1,4 +1,4 @@
-package com.fifthspinfun
+package com.fifthtwist
 
 import android.app.Activity
 import android.os.Bundle

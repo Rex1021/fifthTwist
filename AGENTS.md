@@ -14,7 +14,7 @@
 
 - **AGP 9.3.0 内置 Kotlin**：不要添加 `org.jetbrains.kotlin.android` 插件，不要在根 build.gradle.kts 声明 KGP。KGP 2.4.x 与 AGP 9.3 不兼容
 - 无 AndroidX 依赖：只用 `android.app.Activity`、`android.view.View`、`android.animation.*`、`android.media.SoundPool`。不要引入 appcompat/material 库
-- Manifest **无 `package` 属性**（namespace 在 `app/build.gradle.kts`）；包名 `com.fifthspinfun`
+- Manifest **无 `package` 属性**（namespace 在 `app/build.gradle.kts`）；包名 `com.fifthtwist`
 - `local.properties` 是机器本地文件，勿提交
 
 ## 素材与交互约束
@@ -29,7 +29,8 @@
 
 - 24 个和弦 × 3 音色：钢琴无后缀 `chord_c.wav`、木吉他 `chord_c_ag.wav`、电吉他 `chord_c_eg.wav`；键名 ASCII 化（F#→`fs`、Db→`db`），与 `KEY_NAMES`/`RELATIVE_MINOR_NAMES` 索引一一对应
 - 来源与许可：钢琴=ToneJS（VSCO 2 CE，CC-BY 3.0）；木吉他=FreePats FSS Steel-String（GPL+例外，个人使用无碍）；电吉他=FreePats FSBS Clean（CC0）。上架商店需在 About 注明出处
-- 音频由单音采样离线拼接生成（Python：读单音 WAV → 起音对齐叠加 → 归一化）。重新生成需重新下载采样包（GitHub 直连不通，用 `https://ghfast.top/` 前缀镜像）
+- 音频由单音采样离线拼接生成（Python：读单音 WAV → 变速对齐音高 → 起音对齐叠加 → 归一化）。重新生成需重新下载采样包（GitHub 直连不通，用 `https://ghfast.top/` 前缀镜像）
+- **历史教训**：此前电吉他和弦曾因拼接脚本漏掉变速（同一 region 内不同 midi 直接原样播放）导致音高全乱，已用 FSBS Clean small 版（`samples/bridge/small/`）重做并逐文件验证构成音 24/24 通过。拼接脚本在 `/tmp/opencode/eg_fix/gen_eg.py`（临时，未入库）。变调用 `ffmpeg -af "asetrate=44100*factor,aresample=44100"`，`factor=2^((midi-keycenter)/12)`
 - 播放：SoundPool 三套 `majorSoundIds[3][12]`/`minorSoundIds[3][12]`；`setTimbre(0/1/2)` 切换；电吉他音量补偿 `EG_TIMBRE_VOLUME=0.85`
 - tap 播放：短按 <250ms 且位移 <touchSlop；惯性甩动：松手速度 ≥150 度/秒触发（friction 0.965/帧、<30 度/秒转入吸附）
 
@@ -49,6 +50,6 @@
 
 ## 其他
 
-- 目录不是 git 仓库（未初始化）
+- 目录是 git 仓库（有提交历史，HEAD 在 `master`），项目目录名 `fifthTwist`
 - 应用名「五度圈转转乐」（strings.xml app_name，桌面与 App 内标题一致）
 - 用户不信任 @designer 的产出（多次返工），涉及本项目的视觉/交互修改优先由 orchestrator 或 @fixer 直接处理，并以数值验证（PIL 像素分析等）佐证

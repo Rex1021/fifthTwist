@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.fifthspinfun"
+    namespace = "com.fifthtwist"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.fifthspinfun"
+        applicationId = "com.fifthtwist"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
