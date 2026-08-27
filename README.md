@@ -16,12 +16,6 @@
 
 ## 应用展示
 
-### 五度圈界面
-
-![五度圈界面](images/circle_of_fifths.png)
-
-### 功能演示
-
 https://github.com/user-attachments/assets/b2ad9ccb-77e7-4157-9f69-9ad57ae5e5a9
 
 
