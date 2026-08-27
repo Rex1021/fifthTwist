@@ -1,0 +1,36 @@
+<!-- 主页面：全屏 Canvas 圆盘 + 顶部标题 + 底部图例/音色按钮/提示（overlay，不挡圆盘触摸） -->
+<view class="page">
+  <canvas
+    type="2d"
+    id="circleCanvas"
+    class="canvas"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchCancel"
+  ></canvas>
+
+  <!-- 顶部标题区：中文主标题 + 英文小字副标题 -->
+  <view class="header">
+    <view class="title">五度圈转转乐</view>
+    <view class="subtitle">Circle of Fifths Twist</view>
+  </view>
+
+  <!-- 底部图例 + 提示区：图例在上、提示在下 -->
+  <view class="footer">
+    <!-- 级数图例：两行居中 -->
+    <view class="legend">
+      <view class="legend-line">I 主和弦 · IV 下属和弦 · V 属和弦</view>
+      <view class="legend-line">ii 上主和弦 · iii 中音和弦 · vi 下中音和弦 · vii 导和弦</view>
+    </view>
+
+    <!-- 音色切换按钮组：钢琴 / 木吉他 / 电吉他 -->
+    <view class="timbre-row">
+      <view class="timbre-btn {{timbre === 0 ? 'selected' : ''}}" hover-class="pressed" data-timbre="0" bindtap="onTimbreTap">钢琴</view>
+      <view class="timbre-btn {{timbre === 1 ? 'selected' : ''}}" hover-class="pressed" data-timbre="1" bindtap="onTimbreTap">木吉他</view>
+      <view class="timbre-btn {{timbre === 2 ? 'selected' : ''}}" hover-class="pressed" data-timbre="2" bindtap="onTimbreTap">电吉他</view>
+    </view>
+
+    <view class="hint">拖动旋转 · 松手吸附</view>
+  </view>
+</view>

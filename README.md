@@ -1,6 +1,6 @@
 # 五度圈转转乐（Circle of Fifths Twist）
 
-一款安卓音乐学习小应用：拖动五度圈、松手吸附到最近的调位，点击色块即可播放对应的大小调和弦，支持三种乐器音色。
+一款安卓 + 微信小程序的音乐学习小应用：拖动五度圈、松手吸附到最近的调位，点击色块即可播放对应的大小调和弦，支持三种乐器音色。
 
 ## 功能特性
 
@@ -16,6 +16,7 @@
 - 自定义 View 绘制：两层 PNG（五度圈 + 固定框架）叠加，文字与级数由代码绘制
 - SoundPool 播放 72 个预生成和弦 WAV
 - AGP 9.3.0（内置 Kotlin），JDK 17，minSdk 24
+- 另有 **微信小程序版**（`weapp/`，原生 Canvas 2D），核心逻辑 JS 重写、常量与安卓版共用一份规格
 
 ## 构建
 
@@ -64,7 +65,46 @@ app/src/main/
 │   ├── raw/                     # 72 个和弦 WAV（chord_<key>[_ag|_eg].wav）
 │   └── values/
 └── AndroidManifest.xml
+
+weapp/                          # 微信小程序版（原生 Canvas 2D）
+├── app.json / app.wxss
+├── pages/index/                # 页面：绘制/触摸/音频/音色切换
+├── utils/config.js             # 几何与交互常量（搬运自 Kotlin companion object）
+├── utils/circle.js             # 核心逻辑（纯 JS，可单测）
+├── assets/                     # 压缩后 PNG + 72 个 MP3（由 tools/ 脚本生成）
+└── test/circle.test.js         # node 单测
+
+tools/                          # 资源生成脚本
+├── convert_audio.sh            # 72 个 WAV → MP3（ffmpeg）
+└── compress_images.py          # PNG 等比压缩（PIL）
 ```
+
+## 微信小程序版（weapp/）
+
+原生小程序 + Canvas 2D，交互与安卓版一致（拖动/惯性/吸附/点击发声/三音色）。无法命令行构建，需用微信开发者工具预览：
+
+1. 微信开发者工具 → 导入项目 → 选择 `weapp/` 目录
+2. `project.config.json` 中 `appid` 替换为你的小程序 AppID（默认 `touristappid` 游客模式）
+3. 编译运行 → 真机预览
+
+资源由脚本从安卓版生成（勿手改）：
+
+```bash
+bash tools/convert_audio.sh       # 72 个 WAV → weapp/assets/audio/*.mp3（48k，主包 <2M）
+python3 tools/compress_images.py  # PNG 等比压缩（768px）→ weapp/assets/
+```
+
+核心逻辑单测：
+
+```bash
+node weapp/test/circle.test.js
+```
+
+与安卓版的差异：
+
+- 播放用 `wx.createInnerAudioContext()`，点按发声延迟略高于 SoundPool（200–500ms）
+- 手势简化为单指跟踪（未移植安卓版的多指切换逻辑）
+- 常量唯一来源是 `weapp/utils/config.js`，与 `CircleOfFifthsView.kt` 的 companion object 保持同步，**改一侧务必同步另一侧**
 
 ## 维护提示
 

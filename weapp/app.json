@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "五度圈转转乐",
+    "navigationBarBackgroundColor": "#FBF6EC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF6EC"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

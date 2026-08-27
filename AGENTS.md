@@ -48,6 +48,17 @@
 - Windows 命令可从 WSL 经 `/mnt/c/...exe` 直接调用；`powershell.exe` 直调有 Vsock 报错时改用 `cmd.exe /c`
 - 构建产物安装：`adb install -r app/build/outputs/apk/debug/app-debug.apk`
 
+## 微信小程序版（weapp/，与 Android 并存）
+
+- **结构**：原生小程序 + Canvas 2D，页面在 `weapp/pages/index/`，核心逻辑 `weapp/utils/circle.js`（纯 JS 可 node 单测），常量 `weapp/utils/config.js` **搬运自 `CircleOfFifthsView.kt` companion object，两侧必须保持同步，勿单边改**（几何/交互参数用户微调过）
+- **资源生成脚本**（勿手改产物）：`bash tools/convert_audio.sh`（72 WAV→MP3，**48k**，控制主包 <2M 上传限制）与 `python3 tools/compress_images.py`（PNG 等比压缩到 768px）；产物在 `weapp/assets/`
+- **包体积约束**：微信主包强制 ≤2M（超则上传失败），1.5M 为建议线、图片/音频资源>200K 为纯建议提示（均可忽略不影响上传）。当前主包约 1.6M。若需继续减小：降音频码率或把图片缩更小
+- **小程序头像**：与安卓一致的图标已导出在 `tools/app_icon.png`（黑底方形 512px，勿放入 weapp/assets/ 以免计入代码包），上传于微信公众平台「设置→基本设置→小程序头像」
+- **单测**：`node weapp/test/circle.test.js`（覆盖角度换算/±180 修正/命中/吸附/惯性/tap）
+- **预览流程**：微信开发者工具导入 `weapp/` 目录；`project.config.json` 的 `appid` 需替换为正式 AppID（默认 `touristappid` 游客模式）。**无法命令行构建**
+- **与安卓版差异**：播放用 `wx.createInnerAudioContext()`（延迟高于 SoundPool 约 200–500ms，未用 WebAudio 低延迟方案）；手势简化为单指（未移植多指切换）；音频文件为 MP3（安卓为 WAV），图片为压缩版
+- 上架/审核需在 About 注明采样出处（同安卓版：ToneJS CC-BY、FreePats GPL/CC0）
+
 ## 其他
 
 - 目录是 git 仓库（有提交历史，HEAD 在 `master`），项目目录名 `fifthTwist`
