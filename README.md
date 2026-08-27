@@ -1,5 +1,9 @@
 # 五度圈转转乐（Circle of Fifths Twist）
 
+<p align="center">
+  <img src="images/app_icon.png" alt="应用图标" width="150">
+</p>
+
 一款安卓 + 微信小程序的音乐学习小应用：拖动五度圈、松手吸附到最近的调位，点击色块即可播放对应的大小调和弦，支持三种乐器音色。
 
 ## 功能特性
@@ -9,6 +13,16 @@
 - **三音色切换**：钢琴 / 木吉他 / 电吉他
 - **乐理标记**：两圈调名随盘旋转且文字始终正立；I/IV/V/vi/iii/vii/ii 七个级数标记固定显示
 - **按下反馈**：按下色块变暗，松手弹起闪烁
+
+## 应用展示
+
+### 五度圈界面
+
+![五度圈界面](images/circle_of_fifths.png)
+
+### 功能演示
+
+https://github.com/user-attachments/assets/video_20260827_162325.mp4
 
 ## 技术栈
 
