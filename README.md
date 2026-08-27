@@ -22,7 +22,8 @@
 
 ### 功能演示
 
-https://github.com/user-attachments/assets/video_20260827_162325.mp4
+https://github.com/user-attachments/assets/b2ad9ccb-77e7-4157-9f69-9ad57ae5e5a9
+
 
 ## 技术栈
 
